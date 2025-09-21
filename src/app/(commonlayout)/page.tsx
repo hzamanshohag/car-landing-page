@@ -1,7 +1,6 @@
 
 
 import BookServiceSteps from '@/components/BookServiceSteps';
-import CarCarousel from '@/components/CarCarousel';
 import CarHeroSection from '@/components/CarHeroSection';
 import Footer from '@/components/Footer';
 import RepairCTA from '@/components/RepairCTA';

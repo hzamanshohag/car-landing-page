@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import React from "react";
 
 type Product = {
@@ -41,11 +42,13 @@ const ShopSection: React.FC = () => {
             >
               {/* Image */}
               <div className="relative aspect-square overflow-hidden">
-                <img
+                <Image
                   src={p.img}
                   alt={p.subtitle}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.05]"
                   loading="lazy"
+                  width={400}
+                  height={400}
                 />
                 <span className="absolute left-3 top-3 rounded-full bg-black/60 text-white text-[11px] px-2 py-1">
                   New

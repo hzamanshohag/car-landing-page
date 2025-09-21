@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 // Simple inline icons (no extra deps)
 const IconCart = () => (
@@ -53,6 +53,7 @@ const IconMenu = ({ open }: { open: boolean }) => (
 
 const Navbar: React.FC = () => {
   const [open, setOpen] = React.useState(false);
+    const [isClient, setIsClient] = useState(false);
 
   // lock body scroll when mobile menu open
   React.useEffect(() => {
@@ -62,6 +63,14 @@ const Navbar: React.FC = () => {
       document.body.style.overflow = prev;
     };
   }, [open]);
+
+  useEffect(() => {
+    setIsClient(true); // Ensure this only runs client-side
+  }, []);
+
+  if (!isClient) {
+    return null; // You can render a loading state or nothing on the server side
+  }
 
   return (
     <header className="sticky top-0 z-50 bg-white/60 backdrop-blur">

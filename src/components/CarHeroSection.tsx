@@ -1,11 +1,26 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 
 import img1 from "../img/1.png";
 import img2 from "../img/2.png";
 import img3 from "../img/3.png";
+import Image from "next/image";
+
+interface CalendarPaneProps {
+  STARTS_ON_MONDAY: boolean;
+  monthLabel: string;
+  view: { month: number; year: number }; // Update view to accept an object with month and year
+  prevMonth: () => void;
+  nextMonth: () => void;
+  gridDates: Date[]; // Assuming gridDates is an array of Date objects
+  selectedDate: Date | null; // Assuming selectedDate can be a Date object or null if no date is selected
+  setSelectedDate: (date: Date | null) => void; // Function to set selected date
+  isSameDay: (date1: Date, date2: Date) => boolean; // Function to compare two dates
+}
+
+
 
 const carsData = [
   {
@@ -33,10 +48,10 @@ const CAR_IMAGES = [
 
 const CarHeroSection: React.FC = () => {
   const [isOpen, setIsOpen] = React.useState(false);
-  const reduceMotion = useReducedMotion();
+    const [isClient, setIsClient] = useState(false);
 
   const images = CAR_IMAGES;
-  const [idx, setIdx] = React.useState(0);
+  const [, setIdx] = React.useState(0);
   React.useEffect(() => {
     const t = setInterval(() => setIdx((i) => (i + 1) % images.length), 3500);
     return () => clearInterval(t);
@@ -129,16 +144,28 @@ const CarHeroSection: React.FC = () => {
   };
   const [currentCarIndex, setCurrentCarIndex] = useState(0);
 
-  const showCar = (index: number) => {
-    setCurrentCarIndex(index);
-  };
-
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentCarIndex((prevIndex) => (prevIndex + 1) % carsData.length);
     }, 5000);
     return () => clearInterval(interval);
   }, []);
+
+  // Ensuring the code runs only on the client
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    // Render a fallback (e.g., a static image or loading state) while on the server
+    return (
+      <img
+        src={carsData[currentCarIndex].imageUrl.src}
+        alt={carsData[currentCarIndex].alt}
+        className="w-full h-full object-contain"
+      />
+    );
+  }
 
   return (
     <div className="w-full bg-white rounded-2xl 2xl:rounded-[32px]">
@@ -321,7 +348,7 @@ const CarHeroSection: React.FC = () => {
         </header>
       </div>
       {/* Add the gradient to the bottom of the hero section */}
-      <div className="w-full h-12 bg-gradient-to-t from-blue-600 via-blue-400 to-transparent"></div>
+      {/* <div className="w-full h-12 bg-gradient-to-t from-blue-600 via-blue-400 to-transparent"></div> */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -380,10 +407,12 @@ const CarHeroSection: React.FC = () => {
                   </p>
 
                   <div className="mt-6 flex items-center gap-3">
-                    <img
+                    <Image
                       src="https://i.pravatar.cc/64?img=12"
                       alt="User avatar"
                       className="h-10 w-10 rounded-full"
+                      width={64}
+                      height={64}
                     />
                     <div className="text-sm font-medium">User name</div>
                   </div>
@@ -441,7 +470,7 @@ const CarHeroSection: React.FC = () => {
                     <li>Nintendo</li>
                     <li>eBay</li>
                     <li>Bank of America</li>
-                    <li>L'Oréal</li>
+                    <li>LOréal</li>
                   </ul>
                 </div>
 
@@ -482,7 +511,7 @@ const CarHeroSection: React.FC = () => {
 };
 
 // calendar pane extracted for clarity (same logic as before, with min-h-0)
-const CalendarPane: React.FC<any> = ({
+const CalendarPane: React.FC<CalendarPaneProps> = ({
   STARTS_ON_MONDAY,
   monthLabel,
   view,
@@ -492,106 +521,104 @@ const CalendarPane: React.FC<any> = ({
   selectedDate,
   setSelectedDate,
   isSameDay,
-}) => {
-  return (
-    <div className="border-t md:border-t-0 md:border-x border-neutral-200 p-4 sm:p-6 overflow-y-auto min-h-0">
-      <div className="flex items-center justify-between">
-        <button
-          onClick={prevMonth}
-          className="p-2 rounded-lg hover:bg-neutral-100"
-          aria-label="Previous month"
+}) => (
+  <div className="border-t md:border-t-0 md:border-x border-neutral-200 p-4 sm:p-6 overflow-y-auto min-h-0">
+    <div className="flex items-center justify-between">
+      <button
+        onClick={prevMonth}
+        className="p-2 rounded-lg hover:bg-neutral-100"
+        aria-label="Previous month"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-        </button>
-        <div className="text-base sm:text-lg font-semibold whitespace-nowrap">
-          {monthLabel} {view.year}
-        </div>
-        <button
-          onClick={nextMonth}
-          className="p-2 rounded-lg hover:bg-neutral-100"
-          aria-label="Next month"
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+      <div className="text-base sm:text-lg font-semibold whitespace-nowrap">
+        {monthLabel} {view.year}
+      </div>
+      <button
+        onClick={nextMonth}
+        className="p-2 rounded-lg hover:bg-neutral-100"
+        aria-label="Next month"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
-        </button>
-      </div>
-
-      <div className="mt-3 grid grid-cols-7 text-center text-[11px] sm:text-xs md:text-sm">
-        {(STARTS_ON_MONDAY
-          ? ["M", "T", "W", "T", "F", "S", "S"]
-          : ["S", "M", "T", "W", "T", "F", "S"]
-        ).map((d, i) => (
-          <div
-            key={d + i}
-            className={`${
-              i === 5 || i === 6 ? "text-red-500" : "text-neutral-500"
-            }`}
-          >
-            {d}
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-2 grid grid-cols-7 gap-x-1 gap-y-1 sm:gap-x-2 sm:gap-y-2 select-none">
-        {gridDates.map((date: Date) => {
-          const inCurrentMonth = date.getMonth() === view.month;
-          const today = new Date();
-          const isToday = isSameDay(date, today);
-          const isSel = selectedDate ? isSameDay(date, selectedDate) : false;
-          const isPast =
-            date <
-            new Date(
-              new Date().getFullYear(),
-              new Date().getMonth(),
-              new Date().getDate()
-            );
-          return (
-            <button
-              key={date.toISOString()}
-              onClick={() => !isPast && setSelectedDate(date)}
-              disabled={isPast && !isToday}
-              className={`inline-grid place-items-center rounded-full font-medium transition-colors aspect-square w-full max-w-[32px] sm:max-w-[36px] md:max-w-[40px] leading-none text-[11px] sm:text-xs md:text-sm tabular-nums ${
-                isSel
-                  ? "bg-[#1E73FF] text-white"
-                  : inCurrentMonth
-                  ? "text-neutral-800 hover:bg-neutral-100"
-                  : "text-neutral-400"
-              } ${isPast && !isToday ? "opacity-40 cursor-not-allowed" : ""}`}
-            >
-              <span className="relative">
-                {date.getDate()}
-                {isToday && !isSel && (
-                  <span className="absolute -right-1 -top-1 h-1.5 w-1.5 rounded-full bg-blue-500" />
-                )}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
     </div>
-  );
-};
+
+    <div className="mt-3 grid grid-cols-7 text-center text-[11px] sm:text-xs md:text-sm">
+      {(STARTS_ON_MONDAY
+        ? ["M", "T", "W", "T", "F", "S", "S"]
+        : ["S", "M", "T", "W", "T", "F", "S"]
+      ).map((d, i) => (
+        <div
+          key={d + i}
+          className={`${
+            i === 5 || i === 6 ? "text-red-500" : "text-neutral-500"
+          }`}
+        >
+          {d}
+        </div>
+      ))}
+    </div>
+
+    <div className="mt-2 grid grid-cols-7 gap-x-1 gap-y-1 sm:gap-x-2 sm:gap-y-2 select-none">
+      {gridDates.map((date: Date) => {
+        const inCurrentMonth = date.getMonth() === view.month;
+        const today = new Date();
+        const isToday = isSameDay(date, today);
+        const isSel = selectedDate ? isSameDay(date, selectedDate) : false;
+        const isPast =
+          date <
+          new Date(
+            new Date().getFullYear(),
+            new Date().getMonth(),
+            new Date().getDate()
+          );
+        return (
+          <button
+            key={date.toISOString()}
+            onClick={() => !isPast && setSelectedDate(date)}
+            disabled={isPast && !isToday}
+            className={`inline-grid place-items-center rounded-full font-medium transition-colors aspect-square w-full max-w-[32px] sm:max-w-[36px] md:max-w-[40px] leading-none text-[11px] sm:text-xs md:text-sm tabular-nums ${
+              isSel
+                ? "bg-[#1E73FF] text-white"
+                : inCurrentMonth
+                ? "text-neutral-800 hover:bg-neutral-100"
+                : "text-neutral-400"
+            } ${isPast && !isToday ? "opacity-40 cursor-not-allowed" : ""}`}
+          >
+            <span className="relative">
+              {date.getDate()}
+              {isToday && !isSel && (
+                <span className="absolute -right-1 -top-1 h-1.5 w-1.5 rounded-full bg-blue-500" />
+              )}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  </div>
+);
 
 const AvailabilityPane: React.FC<{
   times: string[];

@@ -1,34 +1,42 @@
 "use client";
+import Image from "next/image";
 import React from "react";
+import logo1 from "../img/brand/logo-1.png"
+import logo2 from "../img/brand/logo-2.png"
+import logo3 from "../img/brand/logo-3.png"
+import logo4 from "../img/brand/logo-4.png"
+import logo5 from "../img/brand/logo-5.png"
+import logo6 from "../img/brand/logo-6.png"
+import logo7 from "../img/brand/logo-7.png"
 
 const CAR_BRANDS = [
   {
     name: "Toyota",
-    logo: "https://w7.pngwing.com/pngs/995/480/png-transparent-bmw-car-logo-bmw-logo-trademark-logo-car-thumbnail.png",
+    logo: logo1,
   },
   {
     name: "BMW",
-    logo: "https://w7.pngwing.com/pngs/7/356/png-transparent-fiat-logo-fiat-car-logo-brand-emblem-trademark-candle-thumbnail.png",
+    logo: logo2,
   },
   {
     name: "Audi",
-    logo: "https://w7.pngwing.com/pngs/377/602/png-transparent-nissan-logo-car-logos-thumbnail.png",
+    logo: logo3,
   },
   {
     name: "Maserati",
-    logo: "https://w7.pngwing.com/pngs/21/898/png-transparent-toyota-black-logo-car-logos-thumbnail.png",
+    logo: logo4,
   },
   {
     name: "Nissan",
-    logo: "https://w7.pngwing.com/pngs/121/586/png-transparent-suzuki-jimny-car-logo-suzuki-cdr-angle-text-thumbnail.png",
+    logo: logo5,
   },
   {
     name: "BYD",
-    logo: "https://w7.pngwing.com/pngs/259/599/png-transparent-lamborghini-logo-lamborghini-sports-car-audi-logo-lamborghini-emblem-car-gold-thumbnail.png",
+    logo: logo6,
   },
   {
     name: "Mitsubishi Electric",
-    logo: "https://w7.pngwing.com/pngs/763/564/png-transparent-bajaj-logo-bajaj-auto-chakan-car-logo-motorcycle-logo-blue-angle-company-thumbnail.png",
+    logo: logo7,
   },
 ];
 
@@ -61,11 +69,13 @@ const BookServiceSteps: React.FC = () => {
       {/* Car Logos */}
       <div className="flex flex-wrap justify-center items-center gap-8 sm:gap-12 mb-10">
         {CAR_BRANDS.map((brand) => (
-          <img
+          <Image
             key={brand.name}
             src={brand.logo}
             alt={brand.name}
             className="max-h-8 sm:max-h-12 lg:max-h-16 max-w-[100px] object-contain"
+            width={100}
+            height={100}
           />
         ))}
       </div>

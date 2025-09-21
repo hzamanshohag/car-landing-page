@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import React from "react";
 
 type ImageFeatureProps = {
@@ -31,11 +32,13 @@ const ImageFeature: React.FC<ImageFeatureProps> = ({
           {/* Image */}
           <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] shadow-lg ring-1 ring-black/5">
             <div className="aspect-[16/8] sm:aspect-[16/7] lg:aspect-[16/6]">
-              <img
+              <Image
                 src={imageUrl}
                 alt="Workshop"
                 className="h-full w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-[1.05] group-hover:brightness-105"
                 loading="lazy"
+                width={1600}
+                height={800}
               />
             </div>
           </div>

@@ -2,6 +2,7 @@
 import React from "react";
 import { Wrench, DollarSign, ShieldCheck, PackageSearch } from "lucide-react";
 import ImageFeature from "./ImageFeature";
+import Image from "next/image";
 
 const FEATURES = [
   {
@@ -84,10 +85,12 @@ const WhyChooseUs: React.FC = () => {
 
           {/* Image block */}
           <div className="relative">
-            <img
+            <Image
               src="https://hips.hearstapps.com/hmg-prod/images/vol-27-pcoty-2025-group-1-677dbc61d16c0.jpg"
               alt="Car service workshop"
               className="rounded-2xl shadow-lg w-full object-cover transition transform hover:scale-[1.02]"
+              width={800}
+              height={600}
             />
             <span className="absolute bottom-4 left-4 bg-white/90 text-sm text-neutral-700 px-3 py-1.5 rounded-lg shadow">
               Trusted by 5,000+ car owners
